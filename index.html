@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OrbitNib — Two-axis harmonograph</title>
+<meta name="description" content="A 5∶3 knot loosens into ribbons as the pen loses energy. Set a frequency for each axis and change the phase or decay. The trace exports as an editable SVG path.">
+<link rel="canonical" href="https://lttlin.github.io/OrbitNib/">
+<link rel="help" href="https://lttlin.github.io/tools/orbitnib/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lttlin">
+<meta property="og:title" content="OrbitNib — Two-axis harmonograph">
+<meta property="og:description" content="A 5∶3 knot loosens into ribbons as the pen loses energy. Set a frequency for each axis and change the phase or decay. The trace exports as an editable SVG path.">
+<meta property="og:url" content="https://lttlin.github.io/OrbitNib/">
+<meta property="og:image" content="https://lttlin.github.io/share/OrbitNib.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OrbitNib · Two-axis harmonograph">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OrbitNib — Two-axis harmonograph">
+<meta name="twitter:description" content="A 5∶3 knot loosens into ribbons as the pen loses energy. Set a frequency for each axis and change the phase or decay. The trace exports as an editable SVG path.">
+<meta name="twitter:image" content="https://lttlin.github.io/share/OrbitNib.png">
+<meta name="twitter:image:alt" content="OrbitNib · Two-axis harmonograph">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OrbitNib","url":"https://lttlin.github.io/OrbitNib/","description":"A 5∶3 knot loosens into ribbons as the pen loses energy. Set a frequency for each axis and change the phase or decay. The trace exports as an editable SVG path.","operatingSystem":"Any","browserRequirements":"JavaScript","applicationCategory":"EducationalApplication","screenshot":"https://lttlin.github.io/share/OrbitNib.png","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"isAccessibleForFree":true,"license":"https://github.com/lttlin/OrbitNib/blob/main/LICENSE","sameAs":"https://github.com/lttlin/OrbitNib","featureList":"A 5∶3 knot loosens into ribbons as the pen loses energy.","mainEntityOfPage":"https://lttlin.github.io/tools/orbitnib/"}</script>
+    <meta
+      name="description"
+      content="What does a 5:3 frequency ratio look like? Trace two oscillators with a virtual pen and take the curve home as an SVG."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./core.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="./mark.svg" width="32" height="32" alt="" /><b>OrbitNib</b
+      ><small
+        ><span data-en>Drawing machine</span><span data-zh>绘图仪</span></small
+      >
+      <button id="lang" type="button" aria-label="English / 中文">中文</button>
+      <a href="https://github.com/lttlin/OrbitNib">GitHub ↗</a>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>
+          <span data-en>Two waves, one pen.</span
+          ><span data-zh>两道波，一支笔</span>
+        </h1>
+        <p>
+          <span data-en
+            >Change the frequency ratio. A closed figure can become a tangle in
+            a single tick.</span
+          ><span data-zh>改变两个方向的频率比，只差一格，环路就会变样。</span>
+        </p>
+      </section>
+      <div class="desk">
+        <section class="stage"><div id="art" class="art"></div></section>
+        <section class="tools">
+          <div class="row">
+            <button id="a">
+              <span data-en>Knot</span><span data-zh>绳结</span></button
+            ><button id="b">
+              <span data-en>Bloom</span><span data-zh>花簇</span></button
+            ><button id="c">
+              <span data-en>Ribbon</span><span data-zh>绸带</span>
+            </button>
+          </div>
+          <label class="dial"
+            ><span data-en>Horizontal</span><span data-zh>水平频率</span
+            ><output id="xValue">5</output
+            ><input
+              type="range"
+              id="x"
+              min="1"
+              max="15"
+              step="1"
+              value="5" /></label
+          ><label class="dial"
+            ><span data-en>Vertical</span><span data-zh>垂直频率</span
+            ><output id="yValue">3</output
+            ><input
+              type="range"
+              id="y"
+              min="1"
+              max="15"
+              step="1"
+              value="3" /></label
+          ><label class="dial"
+            ><span data-en>Phase (°)</span><span data-zh>相位 (°)</span
+            ><output id="phaseValue">68</output
+            ><input
+              type="range"
+              id="phase"
+              min="0"
+              max="180"
+              step="1"
+              value="68" /></label
+          ><label class="dial"
+            ><span data-en>Decay</span><span data-zh>衰减</span
+            ><output id="lossValue">9</output
+            ><input type="range" id="loss" min="0" max="30" step="1" value="9"
+          /></label>
+          <button id="redraw">
+            <span data-en>Draw again</span
+            ><span data-zh>重新描线</span> ↺</button
+          ><button id="save" class="main">
+            <span data-en>Download SVG</span><span data-zh>导出 SVG</span> ↓
+          </button>
+        </section>
+      </div>
+      <footer>
+        <span id="status" role="status"></span
+        ><span
+          ><span data-en>SVG paths remain editable</span
+          ><span data-zh>可继续编辑矢量路径</span></span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
