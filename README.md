@@ -24,7 +24,7 @@ Each coordinate is a sine wave multiplied by a decaying amplitude. Zero decay ke
 
 ## Run and test
 
-Open \`index.html\` directly in a browser. With Node.js 22 or newer, run \`npm test\` for the core logic and \`npm run build\` for a static copy in \`dist/\`. No package installation is needed.
+Open `index.html` directly in a browser. With Node.js 22 or newer, run `npm test` for the core logic and `npm run build` for a static copy in `dist/`. No package installation is needed.
 
 Inspiration · [d3/d3](https://github.com/d3/d3). The implementation and sample data here are independent.
 
