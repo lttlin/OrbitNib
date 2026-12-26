@@ -33,21 +33,13 @@
     <main>
       <section class="intro">
         <h1 data-text="heading">Two waves, one pen.</h1>
-        <p data-text="intro">Press play or drag the progress slider to follow the pen. Change the frequency ratio to reshape the curve.</p>
+        <p data-text="intro">Play or drag the slider. Pin a stroke, then change the preset or a dial to draw on top.</p>
       </section>
       <div class="desk">
         <section class="stage">
           <div id="art" class="art">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 610" role="img" aria-label="Curve">
-              <defs>
-                <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="65" y1="36" x2="815" y2="574">
-                  <stop stop-color="#fff3b0" />
-                  <stop offset=".5" stop-color="#58eace" />
-                  <stop offset="1" stop-color="#66a8ff" />
-                </linearGradient>
-              </defs>
-              <rect width="880" height="610" fill="#0b2125" />
-              <path id="line" fill="none" stroke="url(#ink)" stroke-width="1.38" />
+              <g id="paper"></g>
               <circle id="pen" r="8" fill="#fff3b0" stroke="#071619" stroke-width="3" />
             </svg>
           </div>
@@ -85,6 +77,39 @@
           </div>
         </section>
         <section class="tools">
+          <div class="layers">
+            <button id="pin" aria-describedby="pinHelp">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 2 19 7 10 12 1 7Z M1 11 10 16 19 11"/>
+              </svg>
+              <span></span>
+            </button>
+            <span id="pinHelp" data-text="pinHelp" hidden></span>
+            <div id="layerList"></div>
+            <template id="layerRow">
+              <div class="layer">
+                <label>
+                  <input type="checkbox" class="visibility" />
+                  <span class="stroke-info">
+                    <span class="summary"></span>
+                    <small class="settings"></small>
+                  </span>
+                </label>
+                <button class="restore"></button>
+                <button class="remove">
+                  <svg viewBox="0 0 16 16" width="16" height="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 3 13 13M13 3 3 13" />
+                  </svg>
+                </button>
+              </div>
+            </template>
+            <div id="history" hidden>
+              <span id="layerAction" role="status"></span>
+              <button id="update" aria-describedby="updateHelp" data-text="update" hidden>Update</button>
+              <span id="updateHelp" data-text="updateHelp" hidden></span>
+              <button id="undo" data-text="undo">Undo</button>
+            </div>
+          </div>
           <div class="row">
             <button id="a" data-text="knot">Knot</button>
             <button id="b" data-text="bloom">Bloom</button>
@@ -111,14 +136,22 @@
             <input type="range" id="loss" min="0" max="30" step="1" value="9" />
           </div>
           <div class="exports">
-            <button id="saveCurrent" aria-describedby="exportNote">
-              <span data-text="saveCurrent">Save current SVG</span>
+            <button id="saveVisible" class="main" hidden aria-describedby="exportNote">
+              <span data-text="saveVisible">Save visible strokes as SVG</span>
+              <span id="visibleCount"></span>
               <span aria-hidden="true">↓</span>
             </button>
-            <button id="save" class="main">
-              <span data-text="save">Save full SVG</span>
-              <span aria-hidden="true">↓</span>
-            </button>
+            <small id="only" data-text="only" hidden>Current stroke only · SVG</small>
+            <div class="single" role="group">
+              <button id="saveCurrent" aria-describedby="exportNote">
+                <span>Save current SVG</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+              <button id="save" class="main">
+                <span>Save full SVG</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
             <small id="exportNote" role="status"></small>
           </div>
         </section>

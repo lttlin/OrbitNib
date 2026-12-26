@@ -33,7 +33,9 @@ test('the native picker, visible labels, accessibility text and results cover al
   const keys = [
     ...Array.from(html.matchAll(/data-text="([^"]+)"/g), (m) => m[1]),
     'language', 'play', 'pause', 'curve', 'ready', 'paused', 'playing', 'complete',
-    'editable', 'empty', 'error',
+    'editable', 'empty', 'error', 'saveCurrent', 'save', 'partial', 'full',
+    'pin', 'pinCopy', 'pinned', 'pinEmpty', 'pinLimit', 'base', 'visibility', 'restore',
+    'remove', 'removed', 'restored', 'updated', 'basesOnly',
   ]
   for (const [locale, text] of Object.entries(messages)) {
     for (const key of keys) assert.ok(text[key]?.trim(), locale + ' ' + key)
